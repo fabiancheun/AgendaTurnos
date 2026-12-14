@@ -1,0 +1,78 @@
+# Nombre del flujo de trabajo
+name: CI/CD Pipeline AgendaTurnos
+
+# Se ejecuta al hacer push a cualquier rama o al crear una solicitud de cambio (pull request)
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: ['**']
+
+# Permisos mínimos necesarios
+permissions:
+  contents: read
+
+# Evita ejecuciones simultáneas del mismo flujo
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Definición de trabajos
+jobs:
+
+  # ------------------------------
+  # JOB 1: BUILD — Construcción
+  # ------------------------------
+  build:
+    name: Construir imagen del servicio
+    runs-on: ubuntu-latest
+
+    steps:
+      # Paso 1: Descarga el código del repositorio
+      - name: Obtener código del repositorio
+        uses: actions/checkout@v4
+
+      # Paso 2: Construye la imagen desde el Dockerfile
+      - name: Construir imagen de contenedor
+        run: docker build -t agenda-turnos .
+
+  # ------------------------------
+  # JOB 2: TEST — Verificación
+  # ------------------------------
+  test:
+    name: Verificar funcionamiento del servicio
+    runs-on: ubuntu-latest
+    needs: build  # Solo se ejecuta si build fue exitoso
+
+    steps:
+      - name: Obtener código del repositorio
+        uses: actions/checkout@v4
+
+      # Levanta el servicio con Docker Compose en segundo plano
+      - name: Levantar servicios para prueba
+        run: docker compose up -d
+
+      # Espera unos segundos y verifica que la página de verificación responda
+      - name: Comprobar disponibilidad del servicio
+        run: |
+          sleep 5
+          curl -f http://localhost:8080/verificacion.html
+
+  # ------------------------------
+  # JOB 3: DEPLOY — Despliegue
+  # ------------------------------
+  deploy:
+    name: Desplegar servicio
+    runs-on: ubuntu-latest
+    needs: test  # Solo se ejecuta si test fue exitoso
+
+    steps:
+      - name: Obtener código del repositorio
+        uses: actions/checkout@v4
+
+      # En este proyecto el despliegue es simulado:
+      # se confirma que todo está listo sin publicar a servidores externos
+      - name: Confirmar despliegue exitoso
+        run: |
+          echo "Servicio validado y listo para puesta en operación"
+          echo "Pipeline completado exitosamente"
