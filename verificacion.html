@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificación del Servicio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #f0f9f0;
+        }
+        .exito {
+            color: #2e7d32;
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body>
+    <h1>Servicio en funcionamiento</h1>
+    <p class="exito">El portal AgendaTurnos está activo y respondiendo correctamente.</p>
+    <p>Fecha y hora de verificación: <span id="fecha"></span></p>
+    <a href="index.html">← Volver al inicio</a>
+
+    <script>
+        document.getElementById('fecha').textContent = new Date().toLocaleString();
+    </script>
+</body>
+</html>
