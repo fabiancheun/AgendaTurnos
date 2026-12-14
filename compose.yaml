@@ -1,0 +1,11 @@
+services:
+  web:
+    image: agenda-turnos
+    build: .
+    ports:
+      - "8080:80"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/verificacion.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
