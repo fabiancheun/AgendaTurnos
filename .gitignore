@@ -1,0 +1,11 @@
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de entorno y credenciales
+.env
+*.env
+
+# Carpetas de Docker y temporales
+node_modules/
+*.log
