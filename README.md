@@ -15,3 +15,13 @@ Este proyecto consiste en un sitio web estático que muestra las especialidades 
 3. Levantar el servicio:
 ```bash
 docker compose up -d
+
+# Para acceder al servicio
+Abre en tu navegador:
+http://localhost:8080
+
+# Para verificar el estado del servicio
+http://localhost:8080/verificacion.html
+
+# Para detener el servicio
+docker compose down
